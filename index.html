@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Fake News Prediction</h1>
+    <h2>Check if news is real or fake!</h2>
+
+    <form action="/predict" method="POST">
+        <textarea
+            name="news"
+            placeholder="Enter the news here..."
+            rows="10"
+            cols="60"
+            required></textarea>
+        <br><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+        <h2 class="{{ result }}">
+            Prediction: {{ result }}
+        </h2>
+
+        <h3>
+            Confidence: {{ confidence }}%
+        </h3>
+
+        <div class="feedback">
+            <button type="button" class="real">Real</button>
+            <button type="button" class="fake">Fake</button>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
